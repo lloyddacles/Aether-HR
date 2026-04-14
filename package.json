@@ -1,0 +1,19 @@
+{
+  "name": "hr-exp-platform",
+  "private": true,
+  "engines": {
+    "node": ">=18 <24"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev -w @hrexp/api",
+    "dev:web": "npm run dev -w @hrexp/web",
+    "dev:local": "npm run dev:local -w @hrexp/api",
+    "db:migrate": "npm run prisma:migrate -w @hrexp/api",
+    "db:seed": "npm run prisma:seed -w @hrexp/api",
+    "build": "npm run build -w @hrexp/api && npm run build -w @hrexp/web",
+    "smoke:local": "npm run smoke:local -w @hrexp/api"
+  }
+}

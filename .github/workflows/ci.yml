@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hr-exp-platform/package-lock.json
+      - name: Install
+        working-directory: hr-exp-platform
+        run: npm ci
+      - name: Prisma generate (API)
+        working-directory: hr-exp-platform/apps/api
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+        run: npx prisma generate
+      - name: API build
+        working-directory: hr-exp-platform/apps/api
+        run: npm run build
+      - name: Web build
+        working-directory: hr-exp-platform/apps/web
+        run: npm run build
